@@ -1,5 +1,5 @@
 /target
-.idea/
-/gptcopy_old
-*.svg
-perf.data*
+/.idea/
+/bin/
+/flamegraph.svg
+/perf.data*
