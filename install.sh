@@ -79,24 +79,22 @@ mkdir -p "$INSTALL_DIR"
 mkdir -p "$BASE_DIR/bin"
 
 # 2. Если бинарника локально нет — получаем свежий релиз
-if [ ! -f "$SCRIPT_SRC" ]; then
-    echo -e "${BLUE}::${NC} Поиск последнего релиза..."
+echo -e "${BLUE}::${NC} Поиск последнего релиза..."
 
-    RELEASE_URL=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-        | grep -o '"browser_download_url": *"[^"]*"' \
-        | head -n1 \
-        | cut -d '"' -f 4) || true
+RELEASE_URL=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
+    | grep -o '"browser_download_url": *"[^"]*"' \
+    | head -n1 \
+    | cut -d '"' -f 4) || true
 
-    if [ -z "${RELEASE_URL:-}" ]; then
-        echo -e "${RED}!!${NC} Ошибка: не удалось получить ссылку на последний релиз!"
-        exit 1
-    fi
+if [ -z "${RELEASE_URL:-}" ]; then
+    echo -e "${RED}!!${NC} Ошибка: не удалось получить ссылку на последний релиз!"
+    exit 1
+fi
 
-    echo -e "${BLUE}::${NC} Загрузка с $RELEASE_URL..."
-    if ! curl -fsSL "$RELEASE_URL" -o "$SCRIPT_SRC"; then
-        echo -e "${RED}!!${NC} Ошибка: Не удалось скачать gptcopy!"
-        exit 1
-    fi
+echo -e "${BLUE}::${NC} Загрузка с $RELEASE_URL..."
+if ! curl -fsSL "$RELEASE_URL" -o "$SCRIPT_SRC"; then
+    echo -e "${RED}!!${NC} Ошибка: Не удалось скачать gptcopy!"
+    exit 1
 fi
 
 # 3. Настраиваем исполняемый файл и симлинк
